@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blacklight Switch Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Blacklight switch simulator</h1>
+    <p class="sub">Wiring from <em>2025_05_blacklight_aka_tardis_3</em>, with Warman Retro Rocker humbuckers, two 4PDT on/on/on switches and two mini switches.</p>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="Controls">
+      <h2>Controls</h2>
+      <div id="switches"></div>
+      <div id="pots"></div>
+      <div class="play">
+        <label>Note
+          <select id="note"></select>
+        </label>
+        <label class="check"><input type="checkbox" id="hum"> Add mains hum</label>
+        <label>Mains
+          <select id="mains"><option value="50">50 Hz</option><option value="60">60 Hz</option></select>
+        </label>
+        <button id="playBtn" type="button">▶ Play</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Pickups">
+      <h2>Active coils</h2>
+      <svg id="pickups" viewBox="0 0 320 300" role="img" aria-label="Pickup coils"></svg>
+      <p class="legend"><span class="sw pos"></span> in phase <span class="sw neg"></span> reversed <span class="sw off"></span> off · N/S = magnet pole</p>
+    </section>
+
+    <section class="panel" aria-label="Result">
+      <h2>Result</h2>
+      <dl id="status" class="status"></dl>
+      <ul id="notes" class="notes"></ul>
+    </section>
+
+    <section class="panel wide" aria-label="Spectrum">
+      <h2>Spectrum at the jack <span class="muted" id="specNote"></span></h2>
+      <svg id="spectrum" viewBox="0 0 720 260" role="img" aria-label="Harmonic spectrum"></svg>
+      <p class="legend"><span class="sw bar"></span> harmonics of the note (dB vs. one bridge coil) <span class="sw line"></span> circuit response: load, tone and resonance</p>
+    </section>
+
+    <section class="panel wide" aria-label="All positions">
+      <h2>All main/secondary positions <span class="muted">with the current minis and pots. Click a row to select it.</span></h2>
+      <div class="tablewrap"><table id="combos"></table></div>
+    </section>
+
+    <section class="panel wide about">
+      <h2>About the model</h2>
+      <p>Each coil is modelled as a voltage source with resistance and inductance (R = 4.1 kΩ, L = 2.3 H per coil; assumed values, since Warman doesn't publish them). The switches connect the coils into a series/parallel network. Each tone pot (500k linear, neck 15 nF "153", bridge 22 nF assumed) shunts its pickup to ground, and the master volume (500k linear) feeds 600 pF of cable into a 1 MΩ amp. The model works out the complex voltage at the jack for each harmonic of the plucked string. Coil positions along the string give each pickup its comb filtering.</p>
+      <p>Hum is modelled separately. A coil's string signal depends on both its magnet and its winding direction, but its hum depends only on the winding. That makes hum polarity equal to signal polarity × magnet pole. By the Warman spec <strong>both screw coils are north</strong>, so when both pickups are split and in phase, the hum adds instead of cancelling. The doc's diagram analysis assumed the opposite (it reads "BRIDGE.South / NECK.North").</p>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

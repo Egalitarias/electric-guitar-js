@@ -1,0 +1,11 @@
+{
+  "name": "electric-guitar-js",
+  "version": "0.1.0",
+  "description": "Switch and tone simulator for the Blacklight guitar wiring",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
