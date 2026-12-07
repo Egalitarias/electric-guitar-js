@@ -57,6 +57,12 @@
       <p>Each coil is modelled as a voltage source with resistance and inductance (R = 4.1 kΩ, L = 2.3 H per coil; assumed values, since Warman doesn't publish them). The switches connect the coils into a series/parallel network. Each tone pot (500k linear, neck 15 nF "153", bridge 22 nF assumed) shunts its pickup to ground, and the master volume (500k linear) feeds 600 pF of cable into a 1 MΩ amp. The model works out the complex voltage at the jack for each harmonic of the plucked string. Coil positions along the string give each pickup its comb filtering.</p>
       <p>Hum is modelled separately. A coil's string signal depends on both its magnet and its winding direction, but its hum depends only on the winding. That makes hum polarity equal to signal polarity × magnet pole. By the Warman spec <strong>both screw coils are north</strong>, so when both pickups are split and in phase, the hum adds instead of cancelling. The doc's diagram analysis assumed the opposite (it reads "BRIDGE.South / NECK.North").</p>
     </section>
+
+    <section class="panel wide" aria-label="Wiring diagram">
+      <h2>Wiring diagram <span class="muted" id="wiringNote"></span></h2>
+      <div class="wiringwrap"><svg id="wiring" role="img" aria-label="Schematic of the engaged circuit"></svg></div>
+      <p class="legend"><span class="sw pos"></span> coil in phase <span class="sw neg"></span> coil reversed · + marks each coil's positive end · dashed boxes are pickups · the diagram shows the circuit the switches create, not lug-by-lug switch wiring</p>
+    </section>
   </main>
 
   <script type="module" src="src/app.js"></script>

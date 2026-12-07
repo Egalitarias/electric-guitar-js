@@ -126,3 +126,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); 
 tbody tr.sel { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 
 .about p { color: var(--muted); max-width: 900px; }
+
+.wiringwrap { overflow-x: auto; }
+#wiring { width: auto; max-width: 100%; margin: 0 auto; }
