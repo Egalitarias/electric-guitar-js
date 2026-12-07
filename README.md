@@ -22,7 +22,12 @@ No dependencies or build step; it needs only Node 18+. The page uses ES modules,
 - Wiring, phase, whether the hum cancels, output level relative to a single bridge coil, and the resonant peak
 - The harmonic spectrum of a plucked note at the jack, plus the circuit's load/tone response
 - A table comparing every main/secondary switch position
+- A schematic of the circuit the switches create, and a lug-by-lug drawing of the main and secondary 4PDT switch wiring, coloured by what each wire carries
 - **Play**: an additive-synthesis pluck shaped by the circuit, with optional 50/60 Hz mains hum
+
+## Switch wiring
+
+`src/harness.js` is the lug-level wiring of the two 4PDT switches, transcribed from the doc's "Principal wiring" drawing. `test/harness.test.js` checks that, for all nine switch positions, it connects the pickups exactly as the model does. The mini switches aren't drawn lug by lug: the doc gives only the generic P-Rails wiring for them.
 
 ## Model
 

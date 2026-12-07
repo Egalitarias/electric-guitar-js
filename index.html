@@ -63,6 +63,12 @@
       <div class="wiringwrap"><svg id="wiring" role="img" aria-label="Schematic of the engaged circuit"></svg></div>
       <p class="legend"><span class="sw pos"></span> coil in phase <span class="sw neg"></span> coil reversed · + marks each coil's positive end · dashed boxes are pickups · the diagram shows the circuit the switches create, not lug-by-lug switch wiring</p>
     </section>
+
+    <section class="panel wide" aria-label="Switch wiring">
+      <h2>Switch wiring <span class="muted">lug by lug, from the "Principal wiring" drawing. Click a switch to change its position.</span></h2>
+      <div class="wiringwrap"><svg id="harness" role="img" aria-label="Lug-level wiring of the main and secondary switches"></svg></div>
+      <p class="legend"><span class="sw bar"></span> output (to volume) <span class="sw pos"></span> signal between pickups <span class="sw gnd"></span> ground <span class="sw off"></span> not carrying signal · thick bars inside a switch are its closed contacts (each pole's common is its middle lug) · each humbucker is shown after its mini switch, as a two-wire pickup</p>
+    </section>
   </main>
 
   <script type="module" src="src/app.js"></script>

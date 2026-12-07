@@ -129,3 +129,8 @@ tbody tr.sel { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 
 .wiringwrap { overflow-x: auto; }
 #wiring { width: auto; max-width: 100%; margin: 0 auto; }
+#harness { max-width: 1000px; margin: 0 auto; }
+.hswitch { cursor: pointer; }
+.hswitch:hover rect, .hswitch:focus-visible rect { stroke: var(--accent); }
+.hswitch:focus { outline: none; }
+.sw.gnd { background: var(--muted); }

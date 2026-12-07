@@ -3,6 +3,7 @@ import {
   analyse, allCombos, buildCircuit, activeCoils, harmonics, evaluate, flatSource, cabs, REFERENCE_CONFIG,
 } from './model.js';
 import { NOTES, play } from './audio.js';
+import { drawHarness } from './harness-view.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -399,6 +400,7 @@ function update() {
   drawSpectrum();
   drawTable();
   drawWiring();
+  drawHarness($('harness'), state, (key, value) => { state[key] = value; update(); });
   saveState();
 }
 
